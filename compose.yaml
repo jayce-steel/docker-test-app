@@ -1,0 +1,21 @@
+services:
+  docker-test-app:
+    image: nginx:alpine
+    container_name: docker-test-app
+    ports:
+      - "8085:80"
+    restart: unless-stopped
+    command:
+      - /bin/sh
+      - -c
+      - |
+        echo '<html>
+        <head><title>Docker Test</title></head>
+        <body style="font-family:Arial;text-align:center;padding:80px;background:#eef4fb;">
+          <h1>Docker Test App</h1>
+          <h2>Deployment Successful!</h2>
+          <p>Deployed from GitHub using Portainer!</p>
+          <button onclick="alert('Everything works!')">Test Button</button>
+        </body>
+        </html>' > /usr/share/nginx/html/index.html
+        nginx -g 'daemon off;'
